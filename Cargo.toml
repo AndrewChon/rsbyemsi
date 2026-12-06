@@ -14,14 +14,16 @@ name = "rsbyemsi"
 path = "src/main.rs"
 
 [dependencies]
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 thiserror = "2.0.21"
 uuid = "1.29.2"
+windows-core = "0.101"
 windows-registry = "0.100.0"
 windows-result = "0.100.0"
 
 [build-dependencies]
 embed-resource = "3.0.12"
+windows-bindgen = "0.101"
 
 [profile.release-opt]
 inherits = "release"

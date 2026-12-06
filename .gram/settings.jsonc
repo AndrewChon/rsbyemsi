@@ -1,0 +1,32 @@
+{ // Folder-specific settings
+    //
+    // For a full list of overridable settings, and general information on folder-specific settings,
+    //docs/configuring-gram#settings-files
+    "languages": {
+        "Rust": {
+            "inlay_hints": {
+                "show_other_hints": true,
+                "show_value_hints": true,
+                "show_type_hints": true,
+                "show_parameter_hints": true,
+                "enabled": true
+            }
+        }
+    },
+    "lsp": {
+        "rust-analyzer": {
+            "initialization_options": {
+                "check": {
+                    "command": "clippy",
+                    "extraArgs": [
+                        "--",
+                        "-W",
+                        "clippy::pedantic",
+                        "-W",
+                        "clippy::cargo",
+                    ],
+                },
+            },
+        },
+    },
+}

@@ -2,8 +2,8 @@
 #pragma code_page(65001)
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     0,1,0,0
-PRODUCTVERSION  0,1,0,0
+FILEVERSION     0,2,0,0
+PRODUCTVERSION  0,2,0,0
 BEGIN
     BLOCK "StringFileInfo"
     BEGIN
@@ -12,12 +12,12 @@ BEGIN
         	VALUE "Comments",         ""
             VALUE "CompanyName",      "Andrew Chon"
       		VALUE "FileDescription",  "Provides a mechanism to uninstall packages via upgrade code."
-            VALUE "FileVersion",      "0.1.0.0"
+            VALUE "FileVersion",      "0.2.0.0"
             VALUE "InternalName",     "rsbyemsi"
             VALUE "LegalCopyright",   "Copyright © 2026 Andrew Chon."
             VALUE "OriginalFilename", "rsbyemsi.exe"
             VALUE "ProductName",      "rsbyemsi"
-            VALUE "ProductVersion",   "0.1.0.0"
+            VALUE "ProductVersion",   "0.2.0.0"
         END
     END
 

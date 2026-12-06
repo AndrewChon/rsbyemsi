@@ -1,23 +1,18 @@
+#Requires -Version 7.4
+
 $ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
 
-$params = @{
-    FilePath     = 'cargo.exe'
-    ArgumentList = @(
-        'build'
-        '--profile=release-opt'
-    )
-    NoNewWindow  = $true
-    PassThru     = $true
-    Wait         = $true
-}
+$ArtifactWorkspacePath = "$PSScriptRoot\target\release-opt\publish"
 
-$Process = Start-Process @params
-if ($Process.ExitCode -ne 0)
-{
-    Write-Host "Build failed (return code: $($Process.ExitCode))." -ForegroundColor Red
-    exit 1
-}
+Write-Host 'Building rsbyemsi.'
 
-$null = New-Item -Path "$PSScriptRoot\publish" -ItemType Directory -Force
-Copy-Item -Path "$PSScriptRoot\target\release-opt\rsbyemsi.exe" -Destination "$PSScriptRoot\publish\rsbyemsi.exe" -Force
-Copy-Item -Path "$PSScriptRoot\README.md" -Destination "$PSScriptRoot\publish\README.md" -Force
+cargo build --profile=release-opt
+
+Write-Host 'Building release artifact.'
+
+$null = New-Item -Path $ArtifactWorkspacePath -ItemType Directory -Force
+Copy-Item -Path "$PSScriptRoot\target\release-opt\rsbyemsi.exe" -Destination "$ArtifactWorkspacePath\rsbyemsi.exe" -Force
+Copy-Item -Path "$PSScriptRoot\README.md" -Destination "$ArtifactWorkspacePath\README.md" -Force
+Copy-Item -Path "$PSScriptRoot\LICENSE" -Destination "$ArtifactWorkspacePath\LICENSE" -Force
+Compress-Archive -Path "$ArtifactWorkspacePath\*" -DestinationPath "$ArtifactWorkspacePath\rsbyemsi.zip" -CompressionLevel Optimal -Force

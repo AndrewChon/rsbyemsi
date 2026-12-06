@@ -12,40 +12,34 @@ On the other hand, [upgrade codes](https://learn.microsoft.com/en-us/windows/win
 
 ## Usage
 
-```powershell
-.\rsbyemsi.exe -x "some-upgrade-code" -v "SOMEPROP=1" -v "/someswitch"
-```
+Use the `--help` switch to learn more about the subcommands and their parameters.
 
-The `/quiet` and `/norestart` switches are already passed to `msiexec.exe` by this utility.
-
-This utility generally returns the same exit codes as `msiexec.exe`, with the exception of command-line validation errors, which yield a 2.
-
-## Finding upgrade codes
-
-You can use [Orca](https://learn.microsoft.com/en-us/windows/win32/msi/orca-exe) to open a package's database or, if a version of the product is installed on your machine, query WMI:
+### Reading a package's upgrade code
 
 ```powershell
-$ProductCode = '{xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}'
-$params = @{
-    ClassName = 'Win32_Property'
-    Filter    = "ProductCode='$ProductCode' AND Property='UpgradeCode'"
-    Property  = 'Value'
-}
-$UpgradeCode = (Get-CimInstance @params).Value
+rsbyemsi inspect '.\some-pkg.msi'
 ```
+
+### Uninstalling a package
+
+```powershell
+rsbyemsi uninstall '{SOME-UPGRADE-CODE}'
+```
+
+When uninstalling a product, this utility generally returns the same exit codes as `msiexec.exe`, with the exception of command-line validation errors, which yield a 2.
 
 ## FAQ
 
 ### Why am I getting "product not found?"
 
-Some MSI packages are actually bundles of individual packages, each with its own upgrade code. Use _those_ upgrade codes instead.
+Some MSI packages are actually bundles of individual packages, each with its own upgrade code. Use _those_ upgrade codes instead. You can use [Orca](https://learn.microsoft.com/en-us/windows/win32/msi/orca-exe) to manually inspect an MSI package.
 
 ## Building from source
 
 ### Requirements
 
-- Rust 1.99.0
-- PowerShell 5.1+
+- Rust 1.99
+- PowerShell v7.4+
 - Visual Studio Build Tools 2026
     - Desktop development with C++
     - MSVC Build Tools for x64/x86
